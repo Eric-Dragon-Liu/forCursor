@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>备忘录</title>
+  <style>
+    body {
+      width: 400px;
+      margin: 60px auto;
+      font-family: Arial, sans-serif;
+    }
+
+    .add-box {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px;
+    }
+
+    button {
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    li {
+      margin: 12px 0;
+      cursor: pointer;
+    }
+
+    .done {
+      color: #999;
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+  <h1>备忘录</h1>
+
+  <div class="add-box">
+    <input id="input" placeholder="请输入备忘内容">
+    <button id="addBtn">添加</button>
+  </div>
+
+  <ul id="list"></ul>
+
+  <script>
+    const input = document.querySelector("#input");
+    const addBtn = document.querySelector("#addBtn");
+    const list = document.querySelector("#list");
+
+    addBtn.onclick = function () {
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement("li");
+      li.textContent = text;
+      list.appendChild(li);
+      input.value = "";
+    };
+
+    list.onclick = function (event) {
+      if (event.target.tagName === "LI") {
+        event.target.classList.toggle("done");
+      }
+    };
+  </script>
+</body>
+</html>
