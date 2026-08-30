@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的备忘录</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: start center;
+      padding: 72px 20px;
+      color: #1f2937;
+      background: #f4f6f8;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .memo {
+      width: min(100%, 520px);
+      padding: 32px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.1);
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: 28px;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      color: #ffffff;
+      background: #4f46e5;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    ul {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      margin-top: 10px;
+      padding: 13px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #fafafa;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.2s;
+    }
+
+    li:hover {
+      border-color: #c7d2fe;
+      background: #f5f3ff;
+    }
+
+    li.completed {
+      color: #9ca3af;
+      text-decoration: line-through;
+      background: #f3f4f6;
+    }
+
+    .hint {
+      margin: 12px 0 0;
+      color: #6b7280;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="memo">
+    <h1>我的备忘录</h1>
+
+    <form class="add-form" id="memoForm">
+      <input
+        id="memoInput"
+        type="text"
+        placeholder="输入一个新项目..."
+        aria-label="新备忘项目"
+        autocomplete="off"
+      >
+      <button type="submit">添加</button>
+    </form>
+
+    <p class="hint">点击项目可标记完成或取消完成</p>
+    <ul id="memoList" aria-live="polite"></ul>
+  </main>
+
+  <script>
+    const form = document.querySelector("#memoForm");
+    const input = document.querySelector("#memoInput");
+    const list = document.querySelector("#memoList");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = document.createElement("li");
+      item.textContent = text;
+      item.tabIndex = 0;
+      item.setAttribute("role", "button");
+      item.setAttribute("aria-pressed", "false");
+
+      const toggleCompleted = () => {
+        const completed = item.classList.toggle("completed");
+        item.setAttribute("aria-pressed", String(completed));
+      };
+
+      item.addEventListener("click", toggleCompleted);
+      item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleCompleted();
+        }
+      });
+
+      list.appendChild(item);
+      input.value = "";
+      input.focus();
+    });
+  </script>
+</body>
+</html>
